@@ -9,7 +9,10 @@ README ⮕ | [Introduction](Introduction.md) | [Tools](Tools.md) | [Traceroute](
 
 ### In this assignment, students will
 - Refresh their understanding of the Border Gateway protocol
+- See examples of how BGP works in the real world and trace an AS Path from their machine to a server
 - Understand prefix hijacking, sub-prefix hijacking, and AS_PATH manipulation attacks
+- Research a real world example of each attack
+- Think critically about how these attacks might be prevented
 
 ## Overview
 
