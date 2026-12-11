@@ -1,4 +1,4 @@
-[README](README.md) | [Introduction](Introduction.md) | [Datasets](Datasets.md) | [Traceroute](Traceroute.md) | [Tasks](Tasks.md) | Task 1 ⮕ | [Task 2](Task-2-attacks.md) | [Notebook](nids-bgp-refresher.ipynb)
+[README](README.md) | [Introduction](Introduction.md) | [Tools](Tools.md) | [Traceroute](Traceroute.md) | [Tasks](Tasks.md) | Task 1 ⮕ | [Task 2](Task-2-attacks.md) | [Notebook](nids-bgp-refresher.ipynb)
 
 # Task 1 Guidance: Tracing the Route to Google Public DNS
 
@@ -7,51 +7,23 @@ This page provides implementation guidance for Task 1 of [nids-bgp-refresher.ipy
 The commands themselves are in the [Traceroute](Traceroute.md) guide. This page covers how to
 turn their output into an AS-level route, and what to watch for along the way.
 
----
+## Finding your ASN
 
-## Two views of one path
+Utilize the ipinfo.io service to find your public IP address and ASN. It should be the first row of output. If `mtr` doesn't list the name of the ISP associated with your ASN, you can often find which organization owns an ASN by googling the AS number.
 
-You collect the route twice. Traceroute gives the **forwarding path**: the routers your packets
-crossed, which you map to ASes. A looking glass gives a **BGP AS_PATH**: the route a real BGP
-router selected. Q4 asks you to compare them, so keep both results.
+## Interpreting Traceroute output
 
-> **Note:** The looking-glass router is not your ISP's router. Its AS_PATH starts from
-> wherever that router sits, so expect its first ASes to differ from yours. Compare the
-> ASes near the destination, and the origin.
+When using `mtr`, a lot of information comes quickly. Refer to the [Traceroute guide](Traceroute.md) for guidance on interpreting it. You may find rows with little to no information: these are likely core routers that don't respond to traceroute requests in order to save time. These rows can be passed over.
 
----
-
-## From hops to ASes
-
-- Work through your traceroute output hop by hop and write down the ASN of each responding
-  router, from `mtr -z` or a per-hop lookup.
-- Collapse consecutive hops in the same AS into one entry. The AS-level route is the list of
-  distinct ASNs in order.
-- Record the AS name with each ASN — the `org` field from IPinfo gives both.
-
-> **Gotcha:** Hops with private addresses, and hops that never answered, have no ASN. Note
-> them, but do not invent an AS for them. If the ASes on either side of a `* * *` gap are the
-> same, the gap is almost certainly inside that AS.
-
----
+When using the HE Looking glass, make sure you select the traceroute option and enter 8.8.8.8 into the IP/Hostname field. You may pick any origin router. Keep in mind your choice when answering question 4. You most likely will not get AS numbers as part of your output, but if you are curious you may use ipinfo.io to try find the ASN of the IP addresses in the path. You may still come up with no ASN.
 
 ## Counting ASes and finding the origin
 
 - Count your ISP and the destination AS as part of the route.
-- An AS_PATH lists ASes from the nearest neighbor (left) to the origin (right). Use that rule
-  for Q6, and check it against the origin AS reported for `8.8.8.8` in Task 1.2.
+- Use what you have learned about AS Paths to 
 - For Q5, think about where large content networks connect to the rest of the internet, and
   what that does to the number of ASes between them and a typical ISP.
 
 ---
 
-## What Your Write-Up Should Address
-
-- **Q1** Your public IP, your ISP's ASN, and the provider name.
-- **Q2** The ASN, covering prefix, and operating organization for `8.8.8.8`.
-- **Q3** The ordered list of ASes on your forwarding path, with names, plus the non-responding hops and hops without an ASN.
-- **Q4** Your AS-level route, the looking glass's AS_PATH, and why they might differ.
-- **Q5** The number of ASes on the route, and why paths to Google tend to be short.
-- **Q6** The origin AS for `8.8.8.8`'s prefix, and how an AS_PATH identifies the origin.
-
-[README](README.md) | [Introduction](Introduction.md) | [Datasets](Datasets.md) | [Traceroute](Traceroute.md) | [Tasks](Tasks.md) | Task 1 ⮕ | [Task 2](Task-2-attacks.md) | [Notebook](nids-bgp-refresher.ipynb)
+[README](README.md) | [Introduction](Introduction.md) | [Tools](Tools.md) | [Traceroute](Traceroute.md) | [Tasks](Tasks.md) | Task 1 ⮕ | [Task 2](Task-2-attacks.md) | [Notebook](nids-bgp-refresher.ipynb)

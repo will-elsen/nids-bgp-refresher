@@ -1,22 +1,15 @@
-[README](README.md) | [Introduction](Introduction.md) | [Datasets](Datasets.md) | [Traceroute](Traceroute.md) | [Tasks](Tasks.md) | [Task 1](Task-1-trace.md) | Task 2 ⮕ | [Notebook](nids-bgp-refresher.ipynb)
+[README](README.md) | [Introduction](Introduction.md) | [Tools](Tools.md) | [Traceroute](Traceroute.md) | [Tasks](Tasks.md) | [Task 1](Task-1-trace.md) | Task 2 ⮕ | [Notebook](nids-bgp-refresher.ipynb)
 
 # Task 2 Guidance: Routing Attacks
 
-This page provides implementation guidance for Task 2 of [nids-bgp-refresher.ipynb](nids-bgp-refresher.ipynb).
-
 The attack mechanics are in the Introduction under *Task 2 Background: Routing Attacks*. This
-page covers how to find good incidents, how to classify them, and how to approach the
-prevention questions.
-
----
+page provides guidance for finding good incidents, how to classify them, and how to think about preventing attacks.
 
 ## Brainstorming as an attacker
 
-For Q7, start from the two things a BGP announcement claims: who originates a prefix, and
+For Q6, start from the two things a BGP announcement claims: who originates a prefix, and
 which ASes the route crossed. Ask what you could gain by lying about each, and what an honest
 mistake in each would look like. Then ask who outside your network would see the effect first.
-
----
 
 ## Finding documented incidents
 
@@ -29,13 +22,11 @@ publish analyses:
 - Conference talks and papers about routing security
 
 Prefer a source that shows the actual announcements: the prefixes, the ASNs involved, and the
-timeline. A news article alone rarely tells you which attack type it was.
-
----
+timeline. A news article alone rarely tells you which attack type it was. AI can be very useful for researching events such as these, but take care to validate that the sources you find are high quality.
 
 ## Classifying an incident
 
-Compare what was announced with what was legitimate:
+Think about what went wrong in the incident:
 
 | What you see | Attack type |
 | --- | --- |
@@ -43,39 +34,18 @@ Compare what was announced with what was legitimate:
 | A more-specific piece of the victim's prefix announced by another AS | Sub-prefix hijack |
 | An AS_PATH that names ASes the route never crossed, or hides ones it did | AS_PATH manipulation |
 
-> **Gotcha:** Many famous "hijacks" are actually **route leaks** — a network re-announcing
-> routes it legitimately learned to neighbors it should not have. A leak keeps the true origin
-> and true path, so it is none of the three attack types above. Check that your incident
-> involves a false origin or a false path before you use it.
-
-> **Note:** An incident can be accidental. A misconfiguration that announces someone else's
-> prefix is still a prefix hijack in mechanism; say in your write-up whether the cause was
-> malicious, accidental, or disputed.
-
----
+Not all incidents are malicious. Keep in mind that sometimes ASes will accidentally announce routes that aren't theirs, or announce a more specific prefix than they should.
 
 ## Thinking about prevention
 
-For Q11–Q13, name the false claim first, then ask what evidence could disprove it:
+For Q10–Q12, explain what exactly is wrong in each kind of incident, then ask what you could do to verify that kind of information:
 
-- Who is the one party that knows the truth about a prefix's legitimate origin, and how could
-  they publish it so any network could check?
-- How large a prefix should a legitimate origin ever announce? How could the owner say so?
-- Who can vouch for each hop of an AS_PATH, and what would it take for a receiving router to
-  check every hop?
+- How could you verify that a prefix is being announced by its real owner?
+- How can you know how large of a prefix should be announced by an AS?
+- How could you verify that an AS Path hasn't been changed?
 
-A good answer says who publishes what, and who checks it.
+For these questions, any well-thought-out idea about how to prevent these incidents will be accepted.
 
 ---
 
-## What Your Write-Up Should Address
-
-- **Q7** A couple of ways you could steal or reroute traffic, what could go wrong by accident, and who would notice and how.
-- **Q8** A real prefix hijack: overview, impacts, and why it is a prefix hijack.
-- **Q9** A real sub-prefix hijack: overview, impacts, and why it is a sub-prefix hijack.
-- **Q10** A real AS_PATH manipulation: overview, impacts, and why it is AS_PATH manipulation.
-- **Q11** The lie a prefix hijack tells, and your prevention idea.
-- **Q12** The lie a sub-prefix hijack tells, and your prevention idea.
-- **Q13** The lie an AS_PATH manipulation tells, and your prevention idea.
-
-[README](README.md) | [Introduction](Introduction.md) | [Datasets](Datasets.md) | [Traceroute](Traceroute.md) | [Tasks](Tasks.md) | [Task 1](Task-1-trace.md) | Task 2 ⮕ | [Notebook](nids-bgp-refresher.ipynb)
+[README](README.md) | [Introduction](Introduction.md) | [Tools](Tools.md) | [Traceroute](Traceroute.md) | [Tasks](Tasks.md) | [Task 1](Task-1-trace.md) | Task 2 ⮕ | [Notebook](nids-bgp-refresher.ipynb)

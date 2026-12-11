@@ -1,42 +1,42 @@
-README ⮕ | [Introduction](Introduction.md) | [Datasets](Datasets.md) | [Traceroute](Traceroute.md) | [Tasks](Tasks.md) | [Task 1](Task-1-trace.md) | [Task 2](Task-2-attacks.md) | [Notebook](nids-bgp-refresher.ipynb)
+README ⮕ | [Introduction](Introduction.md) | [Tools](Tools.md) | [Traceroute](Traceroute.md) | [Tasks](Tasks.md) | [Task 1](Task-1-trace.md) | [Task 2](Task-2-attacks.md) | [Notebook](nids-bgp-refresher.ipynb)
 
-### [Network Infrastructure Data Science (NIDS) Assignment]
 
----
-
-# BGP Refresher: How Internet Routing Works, and How It Breaks
+# BGP Refresher
 
 **GitHub:** https://github.com/CAIDA/nids-bgp-refresher
 
-## Authors
+## Learning Objectives - COME BACK AND REWORK
 
-Will Elsen
-
-## Learning Objectives
-
-This assignment refreshes how BGP stitches the internet together — autonomous systems, prefix announcements, AS_PATH propagation, and policy-driven best-path selection — and shows why its trust-by-default design is its central weakness. You will learn to use traceroute and mtr, IP-to-ASN lookups, and public BGP looking glasses to reconstruct the real AS-level route from your own ISP to Google's public DNS, comparing the forwarding path with the BGP AS_PATH. You will then study the three classes of routing attack that BGP permits — prefix hijacking, sub-prefix hijacking, and AS_PATH manipulation — research a documented real-world incident of each, and propose how each could be prevented.
+### In this assignment, students will
+- Refresh their understanding of the Border Gateway protocol
+- Understand prefix hijacking, sub-prefix hijacking, and AS_PATH manipulation attacks
 
 ## Overview
 
-Start by reading **Introduction** to get the background needed to understand the assignment. **Datasets** explains each data source and how to reach it, and **Traceroute** explains the commands you will run.
+Start by reading **Introduction** to get the background needed to understand the assignment. **Tools** explains each tool and lookup service and how to reach it, and **Traceroute** explains the commands you will run.
 
 - step 1 [read the introduction](Introduction.md)
-- step 2 [read dataset overviews](Datasets.md)
+- step 2 [read the tools overview](Tools.md)
 - step 3 [read the traceroute guide](Traceroute.md)
 - step 4 [review the tasks](Tasks.md)
-- step 5 log into NRP's JupyterHub, upload and complete the nids-bgp-refresher.ipynb
-  - Detailed instructions to access NRP: [How to access NRP](https://www.caida.org/projects/nids/how-to/nrp-access/)
+- step 5 [complete the bgp refresher notebook](nids-bgp-refresher.ipynb)
   - run the Task 1 commands on your own computer and record the results in the notebook
   - answer all questions
 - step 6 download your working notebook and replace ⬅ deliverable
 - step 7 commit and push to github
+
+### Useful Reading (Optional)
+
+- [RFC 4271 — A Border Gateway Protocol 4 (BGP-4)](https://datatracker.ietf.org/doc/html/rfc4271) (RFC) — the protocol specification
+- [Kentik — BGP Routing](https://www.kentik.com/kentipedia/bgp-routing/) (webpage) — a tutorial introduction to BGP
+
 
 ### Directory Structure
 
 ```text
 nids-bgp-refresher
 ├- Introduction.md                  # Introduction and background: BGP and routing attacks
-├- Datasets.md                      # Data sources: traceroute output, IPinfo, bgp.he.net, RIPEstat
+├- Tools.md                         # Tools overview: traceroute output, IPinfo, bgp.he.net, RIPEstat
 ├- Traceroute.md                    # Tool guide: traceroute/mtr, IP-to-ASN lookup, looking glasses
 ├- Tasks.md                         # Task checklist and instructions
 ├- Task-1-trace.md                  # Guidance for Task 1
@@ -74,4 +74,4 @@ nids-bgp-refresher
 - **TTL (Time To Live)**: An IP header counter decremented at each router; when it reaches zero the router discards the packet and reports back, which traceroute exploits.
 - **Valley-free routing**: The convention that ASes do not carry traffic between two providers or peers for free, so routes go up to providers, across at most one peer link, then down to customers.
 
-README ⮕ | [Introduction](Introduction.md) | [Datasets](Datasets.md) | [Traceroute](Traceroute.md) | [Tasks](Tasks.md) | [Task 1](Task-1-trace.md) | [Task 2](Task-2-attacks.md) | [Notebook](nids-bgp-refresher.ipynb)
+README ⮕ | [Introduction](Introduction.md) | [Tools](Tools.md) | [Traceroute](Traceroute.md) | [Tasks](Tasks.md) | [Task 1](Task-1-trace.md) | [Task 2](Task-2-attacks.md) | [Notebook](nids-bgp-refresher.ipynb)

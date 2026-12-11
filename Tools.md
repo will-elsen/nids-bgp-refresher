@@ -1,27 +1,25 @@
-[README](README.md) | [Introduction](Introduction.md) | Datasets ⮕ | [Traceroute](Traceroute.md) | [Tasks](Tasks.md) | [Task 1](Task-1-trace.md) | [Task 2](Task-2-attacks.md) | [Notebook](nids-bgp-refresher.ipynb)
+[README](README.md) | [Introduction](Introduction.md) | Tools ⮕ | [Traceroute](Traceroute.md) | [Tasks](Tasks.md) | [Task 1](Task-1-trace.md) | [Task 2](Task-2-attacks.md) | [Notebook](nids-bgp-refresher.ipynb)
 
-# Datasets
+# Tools
 
-This assignment uses no downloaded dataset. Every piece of data comes from a command you run
-on your own computer or from a public web service you query by hand. Each source below says
-what it is, how to reach it, and which fields you will read.
+### Traceroute
 
-#### Your traceroute output
+Trace route is an tool installed on most machines by default that allows you to trace the path your traffic takes from your computer to a specified host. For example, running `mtr 8.8.8.8` will output the path your traffic took from your machine to 8.8.8.8, which is Google DNS.
 
-The hop-by-hop forwarding path from your computer to `8.8.8.8`, produced by `mtr`,
-`traceroute`, or `tracert` (see the [Traceroute](Traceroute.md) guide). Run it from your own
-computer on your own network — the path is specific to your ISP.
+`mtr` is the preferred traceroute tool for macOS or Linux, but is not installed on most machines by default. To install it, run `sudo apt install mtr` on Ubuntu/Debian Linux, or `brew install mtr` on macOS. On Windows, install WSL.
+
+Your `mtr` output will tell you the following things on each line of output:
 
 | Name | Type | Description |
 | --- | --- | --- |
 | Hop | integer | Position along the path, counting from your computer (1 is usually your home router) |
-| Host | string | Reverse-DNS hostname of the router that answered, if it has one |
 | IP | IPv4 address | Address of the router interface that answered; `* * *` when nothing answered |
 | ASN | string | AS that announces the router's address (`mtr -z` only), e.g. `AS7922`; `AS???` when unknown |
 | Loss% | float | Share of probes to this hop that got no answer (`mtr` only) |
+| Host | string | Reverse-DNS hostname of the router that answered, if it has one |
 | RTT | float (ms) | Round-trip time to the hop; `mtr` reports last, average, best, and worst |
 
-#### IPinfo
+### IPinfo
 
 A public IP-geolocation and IP-to-ASN lookup service [ [webpage](https://ipinfo.io/) ].
 `https://ipinfo.io/json` describes the address your request comes from; `https://ipinfo.io/<ip>/json`
@@ -37,9 +35,9 @@ describes any other address. No account is needed for occasional lookups.
 | postal | string | Postal code of the approximate location |
 | timezone | string | Time zone of the approximate location |
 
-#### Hurricane Electric BGP Toolkit and Looking Glass
+### Hurricane Electric BGP Toolkit and Looking Glass
 
-Hurricane Electric (AS6939) publishes a web view of its global BGP table and a looking glass
+Hurricane Electric (`AS6939`) publishes a web view of its global BGP table and a looking glass
 into its own routers [ [BGP toolkit](https://bgp.he.net/) | [looking glass](https://lg.he.net/) ].
 Searching an IP or ASN at `bgp.he.net` shows the announcing prefix and origin AS; the looking
 glass runs a BGP route query on a real HE router and returns the AS_PATH that router uses.
@@ -52,9 +50,9 @@ glass runs a BGP route query on a real HE router and returns the AS_PATH that ro
 | AS_PATH | list of ASNs | Looking glass only: the path from the queried router to the origin, leftmost = next AS |
 | Next hop | IP address | Looking glass only: the neighbor the router forwards to |
 
-#### RIPEstat
+### RIPEstat
 
-The RIPE NCC's public routing-data portal [ [webpage](https://stat.ripe.net/) ]. Searching an
+The RIPE NCC's public routing-data portal  [webpage](https://stat.ripe.net/). Searching an
 IP, prefix, or ASN shows its routing status, the origin AS seen by RIPE's route collectors, and
 a looking-glass widget listing the AS_PATHs those collectors hold.
 
@@ -66,4 +64,4 @@ a looking-glass widget listing the AS_PATHs those collectors hold.
 | Peer | ASN / IP | Looking-glass widget: the collector peer that supplied the route |
 | AS path | list of ASNs | Looking-glass widget: the BGP AS_PATH that peer reports |
 
-[README](README.md) | [Introduction](Introduction.md) | Datasets ⮕ | [Traceroute](Traceroute.md) | [Tasks](Tasks.md) | [Task 1](Task-1-trace.md) | [Task 2](Task-2-attacks.md) | [Notebook](nids-bgp-refresher.ipynb)
+[README](README.md) | [Introduction](Introduction.md) | Tools ⮕ | [Traceroute](Traceroute.md) | [Tasks](Tasks.md) | [Task 1](Task-1-trace.md) | [Task 2](Task-2-attacks.md) | [Notebook](nids-bgp-refresher.ipynb)
